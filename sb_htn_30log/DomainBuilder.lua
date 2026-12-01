@@ -1,4 +1,3 @@
-local class = require("sb_htn.Utils.30log")
 local BaseDomainBuilder = require("sb_htn.BaseDomainBuilder")
 local DefaultFactory = require("sb_htn.Factory.DefaultFactory")
 

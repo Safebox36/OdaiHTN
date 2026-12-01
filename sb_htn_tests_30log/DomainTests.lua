@@ -23,8 +23,8 @@ This test confirms the foundational mechanism for constructing HTN task trees.
 ]]
 print("    > AddSubtaskToParent_ExpectedBehavior")
 domain = sb_htn.Domain(TestContext, "Test")
-local task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-local task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test"}
+local task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+local task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test"}
 domain:AddTask(task1, task2)
 assert(function()
     for _, value in ipairs(task1.Subtasks) do
@@ -117,8 +117,8 @@ print("    > FindPlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
 plan = Queue()
@@ -138,12 +138,12 @@ print("    > FindPlanTrimsNonPermanentStateChange_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task2:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect1", sb_htn.Effects.EEffectType.PlanOnly, function(context1, effectType1) context1:SetState(TestContext.TestEnum.StateA, true, effectType1) end))
-local task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+local task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task3:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect2", sb_htn.Effects.EEffectType.PlanAndExecute, function(context2, effectType2) context2:SetState(TestContext.TestEnum.StateB, true, effectType2) end))
-local task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"}
+local task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"}
 task4:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect3", sb_htn.Effects.EEffectType.Permanent, function(context3, effectType3) context3:SetState(TestContext.TestEnum.StateC, true, effectType3) end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -170,14 +170,14 @@ print("    > FindPlanClearsStateChangeWhenPlanIsNull_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task2:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect1", sb_htn.Effects.EEffectType.PlanOnly, function(context4, effectType4) context4:SetState(TestContext.TestEnum.StateA, true, effectType4) end))
-task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task3:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect2", sb_htn.Effects.EEffectType.PlanAndExecute, function(context5, effectType5) context5:SetState(TestContext.TestEnum.StateB, true, effectType5) end))
-task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"}
+task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"}
 task4:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect3", sb_htn.Effects.EEffectType.Permanent, function(context6, effectType6) context6:SetState(TestContext.TestEnum.StateC, true, effectType6) end))
-local task5 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"}
+local task5 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"}
 task5:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context7) return context7.Done == true end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -210,12 +210,12 @@ table.insert(ctx.LastMTR, 1)
 -- MTR only tracks decomposition of compound tasks, so our MTR is only 1 layer deep here,
 -- Since both compound tasks decompose into primitive tasks.
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test1"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test1"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task3:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context8) return context8.Done == true end))
-task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
-task5 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
+task5 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task5:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context9) return context9.Done == true end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(domain.Root, task2)
@@ -245,12 +245,12 @@ table.insert(ctx.LastMTR, 1)
 -- MTR tracks decomposition of compound tasks and priary tasks that are subtasks of selectors,
 -- so our MTR is 2 layer deep.
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test1"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test1"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task3:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context10) return context10.Done == true end))
-task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
-task5 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
+task5 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task5:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context11) return context11.Done == true end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(domain.Root, task2)
@@ -282,10 +282,10 @@ table.insert(ctx.LastMTR, 2)
 -- We then change the Done state to true before we do a replan,
 -- and now we intend task 2 (Test Action A) to be selected, since its MTR beast LastMTR score.
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test Select"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test Action A"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test Select"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test Action A"}
 task2:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can choose A", function(context12) return context12.Done == true end))
-task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test Action B"}
+task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test Action B"}
 task3:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can not choose A", function(context13) return context13.Done == false end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -317,9 +317,9 @@ print("    > PausePlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 domain = sb_htn.Domain(TestContext, "Test")
-local task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-local subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
-local subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+local task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+local subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
+local subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 domain:AddTask(domain.Root, task)
 domain:AddTask(task,        subtask1)
 domain:AddTask(task,        sb_htn.Tasks.CompoundTasks.PausePlanTask())
@@ -345,9 +345,9 @@ print("    > ContinuePausedPlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 domain = sb_htn.Domain(TestContext, "Test")
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
-subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
+subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 domain:AddTask(domain.Root, task)
 domain:AddTask(task,        subtask1)
 domain:AddTask(task,        sb_htn.Tasks.CompoundTasks.PausePlanTask())
@@ -378,13 +378,13 @@ print("    > NestedPausePlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 domain = sb_htn.Domain(TestContext, "Test")
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test3"}
-subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
-subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
-local subtask3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"}
-local subtask4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test3"}
+subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
+subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
+local subtask3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"}
+local subtask4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"}
 domain:AddTask(domain.Root, task)
 domain:AddTask(task,        task2)
 domain:AddTask(task,        subtask4)
@@ -417,13 +417,13 @@ print("    > ContinueNestedPausePlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 domain = sb_htn.Domain(TestContext, "Test")
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test3"}
-subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
-subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
-subtask3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"}
-subtask4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test3"}
+subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
+subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
+subtask3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"}
+subtask4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"}
 domain:AddTask(domain.Root, task)
 domain:AddTask(task,        task2)
 domain:AddTask(task,        subtask4)
@@ -462,17 +462,17 @@ print("    > ContinueMultipleNestedPausePlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 domain = sb_htn.Domain(TestContext, "Test")
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test3"}
-task4 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test4"}
-subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
-subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
-subtask3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"}
-subtask4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"}
-local subtask5 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task5"}
-local subtask6 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task6"}
-local subtask7 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task7"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test3"}
+task4 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test4"}
+subtask1 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
+subtask2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
+subtask3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"}
+subtask4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"}
+local subtask5 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task5"}
+local subtask6 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task6"}
+local subtask7 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task7"}
 domain:AddTask(domain.Root, task)
 domain:AddTask(task3,       subtask1)
 domain:AddTask(task3,       sb_htn.Tasks.CompoundTasks.PausePlanTask())

@@ -1,4 +1,3 @@
-local class = require("sb_htn.Utils.30log")
 local ICompoundTask = require("sb_htn.Tasks.CompoundTasks.ICompoundTask")
 local EDecompositionStatus = require("sb_htn.Tasks.CompoundTasks.EDecompositionStatus")
 

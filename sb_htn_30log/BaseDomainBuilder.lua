@@ -86,7 +86,7 @@ end
 ---@return BaseDomainBuilder
 function BaseDomainBuilder:PrimitiveTask(name, P)
     assert(self:Pointer():instanceOf(ICompoundTask), "Pointer is not a compound task type. Did you forget an End() after a Primitive Task Action was defined?")
-    local parent = P:new{Name = name}
+    local parent = P{Name = name}
     self._domain:AddTask(self:Pointer(), parent)
     table.insert(self._pointers, parent)
 
@@ -103,7 +103,7 @@ end
 ---@return BaseDomainBuilder
 function BaseDomainBuilder:PausePlanTask()
     assert(self:Pointer().IDecomposeAll, "Pointer is not a decompose-all compound task type, like a Sequence. Maybe you tried to Pause Plan a Selector, or forget an End() after a Primitive Task Action was defined?")
-    local parent = PausePlanTask:new{Name = "Pause Plan"}
+    local parent = PausePlanTask{Name = "Pause Plan"}
     self._domain:AddTask(self:Pointer(), parent)
 
     return self
@@ -216,7 +216,7 @@ end
 ---@return BaseDomainBuilder
 function BaseDomainBuilder:Slot(slotId)
     assert(self:Pointer():instanceOf(ICompoundTask), "Pointer is not a compound task type. Did you forget an End()?")
-    local slot = Slot:new{SlotId = slotId, Name = string.format("Slot %i", slotId)}
+    local slot = Slot{SlotId = slotId, Name = string.format("Slot %i", slotId)}
     self._domain:AddSlot(self:Pointer(), slot)
 
     return self

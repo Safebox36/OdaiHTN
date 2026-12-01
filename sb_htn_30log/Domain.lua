@@ -1,4 +1,3 @@
-local class = require("sb_htn.Utils.30log")
 local IDomain = require("sb_htn.IDomain")
 local TaskRoot = require("sb_htn.Tasks.CompoundTasks.TaskRoot")
 local IContext = require("sb_htn.Contexts.IContext")
@@ -12,7 +11,7 @@ local Domain = IDomain:extend("Domain")
 ---@param name string
 ---@param T IContext
 function Domain:init(T, name)
-    self.Root = TaskRoot:new{Name = name, Parent = nil}
+    self.Root = TaskRoot{Name = name, Parent = nil}
     self.T = T
 end
 

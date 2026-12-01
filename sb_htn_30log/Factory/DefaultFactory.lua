@@ -1,4 +1,3 @@
-local class = require("sb_htn.Utils.30log")
 local IFactory = require("sb_htn.Factory.IFactory")
 local Queue = require("sb_htn.Utils.Queue")
 
@@ -9,11 +8,7 @@ local DefaultFactory = IFactory:extend("DefaultFactory")
 ---@param length integer
 ---@return any[]
 function DefaultFactory:CreateArray(T, length)
-    local array = table.new(length, length)
-    for i = 1, length do
-        array[i] = T()
-    end
-    return array
+    return table.new(length, length)
 end
 
 ---@param T type
@@ -32,9 +27,7 @@ end
 ---@param array any[]
 ---@return boolean
 function DefaultFactory:FreeArray(T, array)
-    for _, value in ipairs(array) do
-        table.removevalue(array, value)
-    end
+    table.clear(array)
     return table.size(array) == 0
 end
 
@@ -42,9 +35,7 @@ end
 ---@param list any[]
 ---@return boolean
 function DefaultFactory:FreeList(T, list)
-    for _, value in ipairs(list) do
-        table.removevalue(list, value)
-    end
+    table.clear(list)
     return table.size(list) == 0
 end
 

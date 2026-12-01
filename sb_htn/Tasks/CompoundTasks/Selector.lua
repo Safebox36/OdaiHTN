@@ -5,7 +5,6 @@ local EDecompositionStatus = require("sb_htn.Tasks.CompoundTasks.EDecompositionS
 local ICompoundTask = require("sb_htn.Tasks.CompoundTasks.ICompoundTask")
 local IPrimitiveTask = require("sb_htn.Tasks.PrimitiveTasks.IPrimitiveTask")
 local Slot = require("sb_htn.Tasks.OtherTasks.Slot")
-local GetKey = require("sb_htn.Utils.GetKey")
 
 ---@class Selector : CompoundTask
 ---@field protected Plan Queue<ITask>
@@ -152,7 +151,7 @@ function Selector:OnDecomposeTask(ctx, task, taskIndex, oldStackDepth, result)
     local status = table.size(result.list) == 0 and EDecompositionStatus.Failed or EDecompositionStatus.Succeeded
 
     if (ctx.LogDecomposition) then
-        log("%i - Selector.OnDecomposeTask:%s!", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus))
+        log("%i - Selector.OnDecomposeTask:%s!", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status))
     end
     return status
 end
@@ -194,7 +193,7 @@ function Selector:OnDecomposeCompoundTask(ctx, task, taskIndex, oldStackDepth, r
     --- If status is rejected, that means the entire planning procedure should cancel.
     if (status == EDecompositionStatus.Rejected) then
         if (ctx.LogDecomposition) then
-            log("%i - Selector.OnDecomposeCompoundTask:%s: Decomposing %s was rejected.", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus), task.Name)
+            log("%i - Selector.OnDecomposeCompoundTask:%s: Decomposing %s was rejected.", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status), task.Name)
         end
         result:clear()
         return EDecompositionStatus.Rejected
@@ -207,7 +206,7 @@ function Selector:OnDecomposeCompoundTask(ctx, task, taskIndex, oldStackDepth, r
         if (ctx.DebugMTR) then ctx.MTRDebug[table.size(ctx.MTRDebug)] = nil end
 
         if (ctx.LogDecomposition) then
-            log("%i - Selector.OnDecomposeCompoundTask:%s: Decomposing %s failed.", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus), task.Name)
+            log("%i - Selector.OnDecomposeCompoundTask:%s: Decomposing %s failed.", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status), task.Name)
         end
         result:copy(self.Plan)
         return EDecompositionStatus.Failed
@@ -232,7 +231,7 @@ function Selector:OnDecomposeCompoundTask(ctx, task, taskIndex, oldStackDepth, r
     result:copy(self.Plan)
     local s = table.size(result.list) == 0 and EDecompositionStatus.Failed or EDecompositionStatus.Succeeded
     if (ctx.LogDecomposition) then
-        log("%i - Selector.OnDecomposeCompoundTask:%s!", ctx.CurrentDecompositionDepth, GetKey(s, EDecompositionStatus))
+        log("%i - Selector.OnDecomposeCompoundTask:%s!", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, s))
     end
     return s
 end
@@ -255,7 +254,7 @@ function Selector:OnDecomposeSlot(ctx, task, taskIndex, oldStackDepth, result)
     --- If status is rejected, that means the entire planning procedure should cancel.
     if (status == EDecompositionStatus.Rejected) then
         if (ctx.LogDecomposition) then
-            log("%i - Selector.OnDecomposeSlot:%s: Decomposing %s was rejected.", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus), task.Name)
+            log("%i - Selector.OnDecomposeSlot:%s: Decomposing %s was rejected.", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status), task.Name)
         end
         result:clear()
         return EDecompositionStatus.Rejected
@@ -268,7 +267,7 @@ function Selector:OnDecomposeSlot(ctx, task, taskIndex, oldStackDepth, result)
         if (ctx.DebugMTR) then ctx.MTRDebug[table.size(ctx.MTRDebug)] = nil end
 
         if (ctx.LogDecomposition) then
-            log("%i - Selector.OnDecomposeSlot:%s: Decomposing %s failed.", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus), task.Name)
+            log("%i - Selector.OnDecomposeSlot:%s: Decomposing %s failed.", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status), task.Name)
         end
         result:copy(self.Plan)
         return EDecompositionStatus.Failed

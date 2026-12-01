@@ -8,7 +8,6 @@ local IPrimitiveTask = require("sb_htn.Tasks.PrimitiveTasks.IPrimitiveTask")
 local PausePlanTask = require("sb_htn.Tasks.CompoundTasks.PausePlanTask")
 local Slot = require("sb_htn.Tasks.OtherTasks.Slot")
 local IContext = require("sb_htn.Contexts.IContext")
-local GetKey = require("sb_htn.Utils.GetKey")
 
 ---@class Sequence : CompoundTask, IDecomposeAll
 ---@field protected Plan Queue<ITask>
@@ -126,7 +125,7 @@ function Sequence:OnDecomposeTask(ctx, task, taskIndex, oldStackDepth, result)
     result:copy(self.Plan)
     local s = table.size(result.list) == 0 and EDecompositionStatus.Failed or EDecompositionStatus.Succeeded
     if (ctx.LogDecomposition) then
-        log("%i - Sequence.OnDecomposeTask:%s!", ctx.CurrentDecompositionDepth, GetKey(s, EDecompositionStatus))
+        log("%i - Sequence.OnDecomposeTask:%s!", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, s))
     end
     return s
 end
@@ -162,7 +161,7 @@ function Sequence:OnDecomposeCompoundTask(ctx, task, taskIndex, oldStackDepth, r
     --- If result is null, that means the entire planning procedure should cancel.
     if (status == EDecompositionStatus.Rejected) then
         if (ctx.LogDecomposition) then
-            log("%i - Sequence.OnDecomposeCompoundTask:%s: Decomposing %s was rejected.", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus), task.Name)
+            log("%i - Sequence.OnDecomposeCompoundTask:%s: Decomposing %s was rejected.", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status), task.Name)
         end
 
         self.Plan:clear()
@@ -175,7 +174,7 @@ function Sequence:OnDecomposeCompoundTask(ctx, task, taskIndex, oldStackDepth, r
     --- If the decomposition failed
     if (status == EDecompositionStatus.Failed) then
         if (ctx.LogDecomposition) then
-            log("%i - Sequence.OnDecomposeCompoundTask:%s: Decomposing %s failed.", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus), task.Name)
+            log("%i - Sequence.OnDecomposeCompoundTask:%s: Decomposing %s failed.", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status), task.Name)
         end
 
         self.Plan:clear()
@@ -229,7 +228,7 @@ function Sequence:OnDecomposeSlot(ctx, task, taskIndex, oldStackDepth, result)
     --- If result is null, that means the entire planning procedure should cancel.
     if (status == EDecompositionStatus.Rejected) then
         if (ctx.LogDecomposition) then
-            log("%i - Sequence.OnDecomposeSlot:%s: Decomposing %s was rejected.", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus), task.Name)
+            log("%i - Sequence.OnDecomposeSlot:%s: Decomposing %s was rejected.", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status), task.Name)
         end
 
         self.Plan:clear()
@@ -242,7 +241,7 @@ function Sequence:OnDecomposeSlot(ctx, task, taskIndex, oldStackDepth, result)
     --- If the decomposition failed
     if (status == EDecompositionStatus.Failed) then
         if (ctx.LogDecomposition) then
-            log("%i - Sequence.OnDecomposeSlot:%s: Decomposing %s failed.", ctx.CurrentDecompositionDepth, GetKey(status, EDecompositionStatus), task.Name)
+            log("%i - Sequence.OnDecomposeSlot:%s: Decomposing %s failed.", ctx.CurrentDecompositionDepth, table.getKey(EDecompositionStatus, status), task.Name)
         end
 
         self.Plan:clear()

@@ -1,4 +1,3 @@
-local class = require("sb_htn.Utils.30log")
 local IOperator = require("sb_htn.Operators.IOperator")
 local ETaskStatus = require("sb_htn.Tasks.ETaskStatus")
 

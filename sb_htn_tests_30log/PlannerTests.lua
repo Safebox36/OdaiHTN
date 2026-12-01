@@ -67,8 +67,8 @@ ctx = TestContext()
 ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 domain = sb_htn.Domain(TestContext, "Test")
-local task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-local task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+local task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+local task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
 planner:Tick(domain, ctx)
@@ -86,8 +86,8 @@ ctx = TestContext()
 ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -106,8 +106,8 @@ ctx = TestContext()
 ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context1) return sb_htn.Tasks.ETaskStatus.Success end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -126,8 +126,8 @@ ctx = TestContext()
 ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context2) return sb_htn.Tasks.ETaskStatus.Continue end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -148,8 +148,8 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnNewPlan = function(self, p) test = table.size(p.list) == 1 end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context3) return sb_htn.Tasks.ETaskStatus.Continue end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -169,11 +169,11 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnReplacePlan = function(self, op, ct, p) test = table.size(op.list) == 0 and ct and table.size(p.list) == 1 end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test1"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-local task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test1"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+local task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task3:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context4) return context4.Done == false end))
-local task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+local task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task3:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context5) return sb_htn.Tasks.ETaskStatus.Continue end))
 task4:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context6) return sb_htn.Tasks.ETaskStatus.Continue end))
 domain:AddTask(domain.Root, task1)
@@ -200,8 +200,8 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnNewTask = function(self, t1) test = t1.Name == "Sub-task" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context7) return sb_htn.Tasks.ETaskStatus.Continue end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -221,11 +221,11 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnNewTaskConditionFailed = function(self, t2, c1) test = t2.Name == "Sub-task1" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test1"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test1"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task3:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context8) return context8.Done == false end))
-task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task3:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context9) return sb_htn.Tasks.ETaskStatus.Success end))
 -- Note that one should not use AddEffect on types that's not part of WorldState unless you
 -- know what you're doing. Outside of the WorldState, we don't get automatic trimming of
@@ -258,8 +258,8 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnCurrentTaskStarted = function(self, t) test = t.Name == "Sub-task" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context12) return sb_htn.Tasks.ETaskStatus.Continue end, function(context13) return sb_htn.Tasks.ETaskStatus.Continue end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -279,8 +279,8 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnCurrentTaskCompletedSuccessfully = function(self, t) test = t.Name == "Sub-task" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context14) return sb_htn.Tasks.ETaskStatus.Continue end, function(context15) return sb_htn.Tasks.ETaskStatus.Success end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -300,8 +300,8 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnCurrentTaskFailed = function(self, t) test = t.Name == "Sub-task" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context16) return sb_htn.Tasks.ETaskStatus.Continue end, function(context17) return sb_htn.Tasks.ETaskStatus.Failure end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -321,11 +321,11 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnStopCurrentTask = function(self, t3) test = t3.Name == "Sub-task2" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test1"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test1"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task3:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context12) return context12.Done == false end))
-task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task3:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context18) return sb_htn.Tasks.ETaskStatus.Continue end))
 task4:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context19) return sb_htn.Tasks.ETaskStatus.Continue end))
 domain:AddTask(domain.Root, task1)
@@ -352,11 +352,11 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnCurrentTaskCompletedSuccessfully = function(self, t4) test = t4.Name == "Sub-task1" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test1"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test1"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task3:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context15) return context15.Done == false end))
-task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task3:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context20) return sb_htn.Tasks.ETaskStatus.Success end))
 task4:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context21) return sb_htn.Tasks.ETaskStatus.Continue end))
 domain:AddTask(domain.Root, task1)
@@ -383,11 +383,11 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnApplyEffect = function(self, e) test = e.Name == "TestEffect" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test1"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test1"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
 task3:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context18) return not context18:HasState(TestContext.TestEnum.StateA) end))
-task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+task4 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
 task3:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context22) return sb_htn.Tasks.ETaskStatus.Success end))
 task3:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.PlanAndExecute,
                                                 function(context20, effectType) context20:SetState(TestContext.TestEnum.StateA, true, sb_htn.Tasks.ETaskStatus.Continue) end))
@@ -417,8 +417,8 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnCurrentTaskFailed = function(self, t5) test = t5.Name == "Sub-task" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context24) return sb_htn.Tasks.ETaskStatus.Failure end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -438,8 +438,8 @@ ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 ctx.PlannerState.OnCurrentTaskContinues = function(self, t6) test = t6.Name == "Sub-task" end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context25) return sb_htn.Tasks.ETaskStatus.Continue end))
 domain:AddTask(domain.Root, task1)
 domain:AddTask(task1,       task2)
@@ -462,8 +462,8 @@ ctx.PlannerState.OnCurrentTaskExecutingConditionFailed = function(self, t7, c2)
         c2.Name == "TestCondition"
 end
 domain = sb_htn.Domain(TestContext, "Test")
-task1 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test"}
-task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"}
+task1 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test"}
+task2 = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"}
 task2:SetOperator(sb_htn.Operators.FuncOperator(TestContext, function(context26) return sb_htn.Tasks.ETaskStatus.Continue end))
 task2:AddExecutingCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition", function(context25) return context25.Done end))
 domain:AddTask(domain.Root, task1)
@@ -482,12 +482,12 @@ ctx = TestContext()
 ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 domain = sb_htn.Domain(TestContext, "Test")
-local select = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test Select"}
-local actionA = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test Action A"}
+local select = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test Select"}
+local actionA = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test Action A"}
 actionA:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can choose A", function(context27) return context27.Done == true end))
 actionA:AddExecutingCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can choose A", function(context28) return context28.Done == true end))
 actionA:SetOperator(TestOperator())
-local actionB = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test Action B"}
+local actionB = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test Action B"}
 actionB:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can not choose A", function(context29) return context29.Done == false end))
 actionB:AddExecutingCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can not choose A", function(context30) return context30.Done == false end))
 actionB:SetOperator(TestOperator())
@@ -524,11 +524,11 @@ ctx = TestContext()
 ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 domain = sb_htn.Domain(TestContext, "Test")
-select = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test Select"}
-actionA = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test Action A"}
+select = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test Select"}
+actionA = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test Action A"}
 actionA:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can choose A", function(context31) return context31:GetState(TestContext.TestEnum.StateA) == 1 end))
 actionA:SetOperator(TestOperator())
-actionB = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test Action B"}
+actionB = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test Action B"}
 actionB:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can not choose A", function(context32) return context32:GetState(TestContext.TestEnum.StateA) == 0 end))
 actionB:SetOperator(TestOperator())
 domain:AddTask(domain.Root, select)
@@ -564,12 +564,12 @@ ctx = TestContext()
 ctx:Init()
 planner = sb_htn.Planners.Planner(TestContext)
 domain = sb_htn.Domain(TestContext, "Test")
-select = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test Select"}
-actionA = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test Action A"}
+select = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test Select"}
+actionA = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test Action A"}
 actionA:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can choose A", function(context33) return context33:GetState(TestContext.TestEnum.StateA) == 0 end))
 actionA:AddExecutingCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can choose A", function(context34) return context34:GetState(TestContext.TestEnum.StateA) == 0 end))
 actionA:SetOperator(TestOperator())
-actionB = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Test Action B"}
+actionB = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Test Action B"}
 actionB:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can not choose A", function(context35) return context35:GetState(TestContext.TestEnum.StateA) == 1 end))
 actionB:AddExecutingCondition(sb_htn.Conditions.FuncCondition(TestContext, "Can not choose A", function(context36) return context36:GetState(TestContext.TestEnum.StateA) == 1 end))
 actionB:SetOperator(TestOperator())

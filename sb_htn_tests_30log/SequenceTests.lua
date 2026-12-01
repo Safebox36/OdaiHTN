@@ -11,7 +11,7 @@ Conditions gate whether a sequence is applicable before decomposition begins, ev
 This test ensures the fluent builder pattern works correctly for sequences by confirming conditions are stored and the method returns the task instance.
 ]]
 print("    > AddCondition_ExpectedBehavior")
-local task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
+local task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
 local t = task:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "TestCondition",
                                                                 function(context1) return context1.Done == false end))
 assert(t == task)
@@ -24,8 +24,8 @@ Unlike selectors which try alternatives until one succeeds, sequences must decom
 This test confirms the fluent builder pattern allows chaining subtask additions and that each subtask is properly stored.
 ]]
 print("    > AddSubtask_ExpectedBehavior")
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-t = task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+t = task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"})
 assert(t == task)
 assert(table.size(task.Subtasks) == 1)
 
@@ -37,7 +37,7 @@ This test ensures sequences properly validate their structure and reject empty s
 ]]
 print("    > IsValidFailsWithoutSubtasks_ExpectedBehavior")
 local ctx = TestContext()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
 assert(task:IsValid(ctx) == false)
 
 --[[
@@ -48,8 +48,8 @@ This test confirms that sequences with subtasks properly report validity, allowi
 ]]
 print("    > IsValid_ExpectedBehavior")
 ctx = TestContext()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task"})
 assert(task:IsValid(ctx))
 
 --[[
@@ -60,7 +60,7 @@ Without initialization, accessing context state structures fails, preventing dec
 ]]
 print("    > DecomposeRequiresContextInitFails_ExpectedBehavior")
 ctx = TestContext()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
 local plan = Queue()
 if (pcall(function() task:Decompose(ctx, 1, plan) end)) then
     print("Exception not caught.")
@@ -75,7 +75,7 @@ This test confirms the sequence properly handles the edge case of an empty subta
 print("    > DecomposeWithNoSubtasks_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
 plan = Queue()
 local status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Failed)
@@ -90,9 +90,9 @@ This test demonstrates basic sequence decomposition behavior and confirms all su
 print("    > DecomposeWithSubtasks_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"})
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 plan = Queue()
 status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Succeeded)
@@ -108,19 +108,19 @@ This test demonstrates that sequences handle complex nesting and properly collec
 print("    > DecomposeNestedSubtasks_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-local task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-local task3 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test3"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+local task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+local task3 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test3"}
 task3:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 task2:AddSubtask(task3)
-task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"})
+task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"})
 task:AddSubtask(task2)
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"})
 plan = Queue()
 status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Succeeded)
@@ -138,10 +138,10 @@ print("    > DecomposeWithSubtasksOneFail_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 ctx.ContextState = sb_htn.Contexts.IContext.EContextState.Planning
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"})
 task:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
@@ -160,12 +160,12 @@ print("    > DecomposeWithSubtasksCompoundSubtaskFails_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 ctx.ContextState = sb_htn.Contexts.IContext.EContextState.Planning
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
 task:AddSubtask((function()
-    local s = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Sub-task1"}
+    local s = sb_htn.Tasks.CompoundTasks.Selector{Name = "Sub-task1"}
     return s
 end)())
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 plan = Queue()
 status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Failed)
@@ -184,9 +184,9 @@ ctx.ContextState = sb_htn.Contexts.IContext.EContextState.Planning
 ctx:SetState(TestContext.TestEnum.StateA, true, sb_htn.Effects.EEffectType.PlanAndExecute)
 ctx:SetState(TestContext.TestEnum.StateB, true, sb_htn.Effects.EEffectType.Permanent)
 ctx:SetState(TestContext.TestEnum.StateC, true, sb_htn.Effects.EEffectType.PlanOnly)
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
 task:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context2, effectType)
                                                     context2:SetState(TestContext.TestEnum.StateA, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -194,7 +194,7 @@ task:AddSubtask((function()
     return p
 end)())
 task:AddSubtask((function()
-    local s = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Sub-task2"}
+    local s = sb_htn.Tasks.CompoundTasks.Selector{Name = "Sub-task2"}
     return s
 end)())
 plan = Queue()
@@ -218,19 +218,19 @@ print("    > DecomposeNestedCompoundSubtaskLoseToMTR_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 ctx.ContextState = sb_htn.Contexts.IContext.EContextState.Planning
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test3"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test3"}
 task3:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 task2:AddSubtask(task3)
-task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"})
+task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"})
 task:AddSubtask(task2)
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"})
 table.insert(ctx.LastMTR, 1)
 table.insert(ctx.LastMTR, 1)
 plan = Queue()
@@ -251,23 +251,23 @@ print("    > DecomposeNestedCompoundSubtaskLoseToMTR2_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
 ctx.ContextState = sb_htn.Contexts.IContext.EContextState.Planning
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test3"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test3"}
 task3:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 task2:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
 task2:AddSubtask(task3)
 task:AddSubtask(task2)
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"})
 table.insert(ctx.LastMTR, 2)
 table.insert(ctx.LastMTR, 1)
 plan = Queue()
@@ -287,23 +287,23 @@ This test demonstrates that sequences properly handle MTR-constrained decomposit
 print("    > DecomposeNestedCompoundSubtaskEqualToMTR_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test3"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test3"}
 task3:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"})
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"})
 task2:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
 task2:AddSubtask(task3)
 task:AddSubtask(task2)
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"})
 table.insert(ctx.LastMTR, 2)
 table.insert(ctx.LastMTR, 2)
 plan = Queue()
@@ -329,16 +329,16 @@ ctx.ContextState = sb_htn.Contexts.IContext.EContextState.Planning
 ctx:SetState(TestContext.TestEnum.StateA, true, sb_htn.Effects.EEffectType.PlanAndExecute)
 ctx:SetState(TestContext.TestEnum.StateB, true, sb_htn.Effects.EEffectType.Permanent)
 ctx:SetState(TestContext.TestEnum.StateC, true, sb_htn.Effects.EEffectType.PlanOnly)
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test3"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test3"}
 task3:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
 task3:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context3, effectType)
                                                     context3:SetState(TestContext.TestEnum.StateA, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -347,7 +347,7 @@ task3:AddSubtask((function()
 end)())
 task2:AddSubtask(task3)
 task2:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context4, effectType)
                                                     context4:SetState(TestContext.TestEnum.StateB, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -355,7 +355,7 @@ task2:AddSubtask((function()
     return p
 end)())
 task:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context5, effectType)
                                                     context5:SetState(TestContext.TestEnum.StateA, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -364,7 +364,7 @@ task:AddSubtask((function()
 end)())
 task:AddSubtask(task2)
 task:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task5"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task5"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context6, effectType)
                                                     context6:SetState(TestContext.TestEnum.StateC, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -400,16 +400,16 @@ ctx.ContextState = sb_htn.Contexts.IContext.EContextState.Planning
 ctx:SetState(TestContext.TestEnum.StateA, true, sb_htn.Effects.EEffectType.PlanAndExecute)
 ctx:SetState(TestContext.TestEnum.StateB, true, sb_htn.Effects.EEffectType.Permanent)
 ctx:SetState(TestContext.TestEnum.StateC, true, sb_htn.Effects.EEffectType.PlanOnly)
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test3"}
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test3"}
 task3:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"}
     p:AddCondition(sb_htn.Conditions.FuncCondition(TestContext, "Done == true", function(context) return context.Done == true end))
     return p
 end)())
 task3:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context7, effectType)
                                                     context7:SetState(TestContext.TestEnum.StateA, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -418,7 +418,7 @@ task3:AddSubtask((function()
 end)())
 task2:AddSubtask(task3)
 task2:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context8, effectType)
                                                     context8:SetState(TestContext.TestEnum.StateB, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -426,7 +426,7 @@ task2:AddSubtask((function()
     return p
 end)())
 task:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context9, effectType)
                                                     context9:SetState(TestContext.TestEnum.StateA, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -435,7 +435,7 @@ task:AddSubtask((function()
 end)())
 task:AddSubtask(task2)
 task:AddSubtask((function()
-    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task5"}
+    local p = sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task5"}
     p:AddEffect(sb_htn.Effects.ActionEffect(TestContext, "TestEffect", sb_htn.Effects.EEffectType.Permanent,
                                                 function(context10, effectType)
                                                     context10:SetState(TestContext.TestEnum.StateC, false, sb_htn.Effects.EEffectType.PlanOnly)
@@ -462,10 +462,10 @@ This test demonstrates partial planning: the planner can decompose incrementally
 print("    > PausePlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"})
 task:AddSubtask(sb_htn.Tasks.CompoundTasks.PausePlanTask())
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 plan = Queue()
 status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Partial)
@@ -485,10 +485,10 @@ This test demonstrates the complete pause/resume cycle: pause to get Sub-task1, 
 print("    > ContinuePausedPlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"})
 task:AddSubtask(sb_htn.Tasks.CompoundTasks.PausePlanTask())
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 plan = Queue()
 status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Partial)
@@ -522,16 +522,16 @@ This test demonstrates pause point stacking: pauses at different nesting levels 
 print("    > NestedPausePlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test3"}
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test3"}
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"})
 task3:AddSubtask(sb_htn.Tasks.CompoundTasks.PausePlanTask())
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 task2:AddSubtask(task3)
-task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"})
+task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"})
 task:AddSubtask(task2)
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"})
 plan = Queue()
 status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Partial)
@@ -554,16 +554,16 @@ This test demonstrates complete nested pause/resume execution: pauses at multipl
 print("    > ContinueNestedPausePlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test3"}
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test3"}
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"})
 task3:AddSubtask(sb_htn.Tasks.CompoundTasks.PausePlanTask())
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 task2:AddSubtask(task3)
-task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"})
+task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"})
 task:AddSubtask(task2)
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"})
 plan = Queue()
 status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Partial)
@@ -604,22 +604,22 @@ This test demonstrates multi-phase partial planning: pauses at different depths 
 print("    > ContinueMultipleNestedPausePlan_ExpectedBehavior")
 ctx = TestContext()
 ctx:Init()
-task = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test"}
-task2 = sb_htn.Tasks.CompoundTasks.Selector:new{Name = "Test2"}
-task3 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test3"}
-local task4 = sb_htn.Tasks.CompoundTasks.Sequence:new{Name = "Test4"}
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task1"})
+task = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test"}
+task2 = sb_htn.Tasks.CompoundTasks.Selector{Name = "Test2"}
+task3 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test3"}
+local task4 = sb_htn.Tasks.CompoundTasks.Sequence{Name = "Test4"}
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task1"})
 task3:AddSubtask(sb_htn.Tasks.CompoundTasks.PausePlanTask())
-task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task2"})
+task3:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task2"})
 task2:AddSubtask(task3)
-task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task3"})
-task4:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task5"})
+task2:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task3"})
+task4:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task5"})
 task4:AddSubtask(sb_htn.Tasks.CompoundTasks.PausePlanTask())
-task4:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task6"})
+task4:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task6"})
 task:AddSubtask(task2)
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task4"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task4"})
 task:AddSubtask(task4)
-task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask:new{Name = "Sub-task7"})
+task:AddSubtask(sb_htn.Tasks.PrimitiveTasks.PrimitiveTask{Name = "Sub-task7"})
 plan = Queue()
 status = task:Decompose(ctx, 1, plan)
 assert(status == sb_htn.Tasks.CompoundTasks.EDecompositionStatus.Partial)

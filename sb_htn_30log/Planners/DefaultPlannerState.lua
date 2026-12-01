@@ -1,4 +1,3 @@
-local class = require("sb_htn.Utils.30log")
 local Queue = require("sb_htn.Utils.Queue")
 local IPlannerState = require("sb_htn.Planners.IPlannerState")
 

@@ -1,4 +1,3 @@
-local class = require("sb_htn.Utils.30log")
 local ITask = require("sb_htn.Tasks.ITask")
 
 ---@class ICompoundTask : ITask

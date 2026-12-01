@@ -1,7 +1,6 @@
 local mc = require("sb_htn.Utils.middleclass")
 local IEffect = require("sb_htn.Effects.IEffect")
 local EEffectType = require("sb_htn.Effects.EEffectType")
-local GetKey = require("sb_htn.Utils.GetKey")
 
 ---@class ActionEffect<IContext> : IEffect
 ---@field private _action fun(IContext, EEffectType)
@@ -22,7 +21,7 @@ end
 function ActionEffect:Apply(ctx)
     assert(ctx:isInstanceOf(self.T), "Unexpected context type!")
     if (ctx.LogDecomposition) then
-        log("%i - ActionEffect.Apply:%s", ctx.CurrentDecompositionDepth, GetKey(self.Type, EEffectType))
+        log("%i - ActionEffect.Apply:%s", ctx.CurrentDecompositionDepth, table.getKey(EEffectType, self.Type))
     end
     if (self._action) then self._action(ctx, self.Type) end
 end
