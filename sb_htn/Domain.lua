@@ -65,10 +65,10 @@ end
 --- We only erase the MTR if we start from the root task of the domain.
 ---@param ctx IContext
 local function ClearMethodTraversalRecord(ctx)
-    ctx.MethodTraversalRecord = {}
+    table.clear(ctx.MethodTraversalRecord)
 
     if (ctx.DebugMTR) then
-        ctx.MTRDebug = {}
+        table.clear(ctx.MTRDebug)
     end
 end
 

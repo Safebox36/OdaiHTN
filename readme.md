@@ -56,12 +56,12 @@ High level tasks that have multiple ways of being accomplished. There are primar
 These tasks are decomposed until left with only Primitive Tasks, which represent a final plan. Compound tasks are comprised of a set of subtasks and a set of conditions.
 
 ### Primitive Tasks
-Represent a single step that can be performed. A set of Primitive Tasks is the plan that are ultimately getting out of FluadHTN. Primitive Tasks are comprised:
+Represent a single step that can be performed. A set of Primitive Tasks is the plan that are ultimately getting out of FluadHTN. Primitive Tasks are comprised of:
 
-* Operators
-* Effects
 * Conditions
 * Executing Conditions.
+* Operators
+* Effects
 
 ### Conditions
 Boolean validators that can be used to validate the decomposition of a Compound Task, or the validity of a Primitive Task. Primitive Tasks also have Executing Conditions, which we validate before every update to the primary task's Operator during execution of a plan.
@@ -71,6 +71,16 @@ Special conditions that are evaluated every planner tick; useful for cases where
 
 ### Operators
 Logic operation that a Primitive Task should perform during plan execution. Every time an Operator updates, it returns a status whether it Succeeded, Failed or needs to Continue next tick.
+
+### Effects
+Changes that are made to the world state during planning and, optionally, during execution. They can only be applied to primitive tasks. There are three types of effect:
+
+* `PlanOnly`
+  * Temporarily changes the world state during planning, used to plan ahead. These changes are removed before the plan executes. This is useful when we need other systems to change the world state during execution.
+* `PlanAndExecute`
+  * Works similar to `PlanOnly` except that during execution, when the task completes successfully, the effect remains applied. This is useful when we don't have other systems that change the world state during execution.
+* `Permanent`
+  * Applied during planning, but not removed before execution. This can be useful when there's a change to the world state only during planning (e.g. doing X three times), or when we want to permanently update the world state in our runtime code.
 
 ## Tutorial
 

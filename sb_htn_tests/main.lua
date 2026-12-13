@@ -1,7 +1,7 @@
-local _, socket = pcall(require, "socket")
+local success, socket = pcall(require, "socket")
 
 local startTime
-if (socket) then
+if (success) then
     startTime = socket.gettime()
 else
     startTime = os.clock()
@@ -21,7 +21,7 @@ dofile("sb_htn_tests/SequenceTests.lua")
 print("<")
 
 print("---")
-if (socket) then
+if (success) then
     print("Completed tests in " .. (socket.gettime() - startTime) .. " seconds.")
 else
     print("Completed tests in " .. (os.clock() - startTime) .. " seconds.")

@@ -126,12 +126,12 @@ function BaseContext:TrimToStackDepth(stackDepth)
 end
 
 function BaseContext:Reset()
-    self.MethodTraversalRecord = self.MethodTraversalRecord and {} or nil
-    self.LastMTR = self.LastMTR and {} or nil
+    if (self.MethodTraversalRecord) then table.clear(self.MethodTraversalRecord) end
+    if (self.LastMTR) then table.clear(self.LastMTR) end
 
     if (self.DebugMTR) then
-        self.MTRDebug = self.MTRDebug and {} or nil
-        self.LastMTRDebug = self.LastMTRDebug and {} or nil
+        if (self.MTRDebug) then table.clear(self.MTRDebug) end
+        if (self.LastMTRDebug) then table.clear(self.LastMTRDebug) end
     end
 
     self.IsInitialized = false

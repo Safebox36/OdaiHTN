@@ -36,10 +36,10 @@ local function ClearPlanForReplan(ctx)
     ctx.PlannerState.CurrentTask = nil
     ctx.PlannerState.Plan:clear()
 
-    ctx.LastMTR = {}
+    table.clear(ctx.LastMTR)
 
     if (ctx.DebugMTR) then
-        ctx.LastMTRDebug = {}
+        table.clear(ctx.LastMTRDebug)
     end
 
     ctx.HasPausedPartialPlan = false
@@ -109,10 +109,10 @@ local function OnOperatorFinishedSuccessfully(self, domain, ctx, task, allowImme
 
     ctx.PlannerState.CurrentTask = nil
     if (table.size(ctx.PlannerState.Plan.list) == 0) then
-        ctx.LastMTR = {}
+        table.clear(ctx.LastMTR)
 
         if (ctx.DebugMTR) then
-            ctx.LastMTRDebug = {}
+            table.clear(ctx.LastMTRDebug)
         end
 
         ctx.IsDirty = false
@@ -205,13 +205,13 @@ end
 ---@param ctx IContext
 local function CopyMtrToLastMtr(ctx)
     if (ctx.MethodTraversalRecord) then
-        ctx.LastMTR = {}
+        table.clear(ctx.LastMTR)
         for _, record in ipairs(ctx.MethodTraversalRecord) do
             table.insert(ctx.LastMTR, record)
         end
 
         if (ctx.DebugMTR) then
-            ctx.LastMTRDebug = {}
+            table.clear(ctx.LastMTRDebug)
             for _, record in ipairs(ctx.MTRDebug) do
                 table.insert(ctx.LastMTRDebug, record)
             end
@@ -299,21 +299,21 @@ end
 ---@param ctx IContext
 local function RestoreLastMethodTraversalRecord(ctx)
     if (table.size(ctx.LastMTR) > 0) then
-        ctx.MethodTraversalRecord = {}
+        table.clear(ctx.MethodTraversalRecord)
         for _, record in ipairs(ctx.LastMTR) do
             table.insert(ctx.MethodTraversalRecord, record)
         end
-        ctx.LastMTR = {}
+        table.clear(ctx.LastMTR)
 
         if (ctx.DebugMTR == false) then
             return
         end
 
-        ctx.MTRDebug = {}
+        table.clear(ctx.MTRDebug)
         for _, record in ipairs(ctx.LastMTRDebug) do
             table.insert(ctx.MTRDebug, record)
         end
-        ctx.LastMTRDebug = {}
+        table.clear(ctx.LastMTRDebug)
     end
 end
 
